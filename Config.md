@@ -1,8 +1,6 @@
-# Config
+# 使い方
 
-## 使い方
-
-### 1. `KtConfig` を継承したクラスを作成する
+## 1. `KtConfig` を継承したクラスを作成する
 
 ```kotlin
 class Config(file: File) : KtConfig(file)
@@ -10,7 +8,7 @@ class Config(file: File) : KtConfig(file)
 class Config(plugin: JavaPlugin, fileName: String) : KtConfig(plugin, fileName)
 ```
 
-### 2. 値を定義する
+## 2. 値を定義する
 
 1. [コンフィグデータ型の一覧](../api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt) から好きなものを選ぶ。
 2. 型を設定する。
@@ -84,7 +82,7 @@ class Config(plugin: JavaPlugin, fileName: String) : KtConfig(plugin, fileName)
     ```
     `force()` を指定すると、どんなエラーが出てもデフォルト値で上書きします。
 
-### 3. 値を検査する
+## 3. 値を検査する
 
 ```kotlin
 override fun load() {
@@ -95,7 +93,7 @@ override fun load() {
 1. `checkValues()` で設定された値のエラーを確認します。
 2. `printErros()` でエラーメッセージを出力します。
 
-### 4. 値を取得する
+## 4. 値を取得する
 
 ```kotlin
 val int = intValue("int")
