@@ -137,11 +137,12 @@ int.setAndSave(1) // 変更して保存する
 
 1. [KtConfigValueType](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigValueType.kt) を継承したクラスを作成する。
 2. [KtConfigSection#value](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt#L23-L60) で独自のコンフィグデータ型で値を定義する。
-   ```kotlin
-   fun <T> KtConfigSection.value(path: String, type: KtConfigValueType<T>): KtConfigValue.Base
 
-   fun <T> KtConfigSection.value(path: String, type: KtConfigValueType.Listable<T>): KtConfigValue.Base.Listable
-   ```
+```kotlin
+fun <T> KtConfigSection.value(path: String, type: KtConfigValueType<T>): KtConfigValue.Base
+
+fun <T> KtConfigSection.value(path: String, type: KtConfigValueType.Listable<T>): KtConfigValue.Base.Listable
+```
 
 ## ベースクラスを使う
 
@@ -155,11 +156,12 @@ int.setAndSave(1) // 変更して保存する
 
 1. [KtConfigDataClassConverter.kt](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigDataClassConverter.kt) を継承したクラスを作成する。
 2. [KtConfigSection#dataClassValue](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt#L70-L88) でデータクラスコンバータを指定して値を定義する。
-   ```kotlin
-   fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClassConverter<T>): KtConfigValue.Base
+
+```kotlin
+fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClassConverter<T>): KtConfigValue.Base
    
-   fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClassConverter.Listable<T>): KtConfigValue.Base.Listable
-   ```
+fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClassConverter.Listable<T>): KtConfigValue.Base.Listable
+```
 
 ## フォーマッタを使う
 
