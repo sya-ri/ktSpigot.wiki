@@ -254,11 +254,11 @@ fun KtConfigSection.itemStackValue(path: String) = value(path, ItemStackType)
  * シリアライザーを利用して [ItemStack] をコンフィグに格納する
  */
 object ItemStackType : KtConfigValueType<ItemStack> {
-    override fun get(config: KtConfig, path: String): KtConfigResult<ItemStack> {
+    override fun get(config: KtConfigBase, path: String): KtConfigResult<ItemStack> {
         return config.getUnsafe(path)
     }
 
-    override fun set(config: KtConfig, path: String, value: ItemStack?) {
+    override fun set(config: KtConfigBase, path: String, value: ItemStack?) {
         config.setUnsafe(path, value)
     }
 }
@@ -293,7 +293,7 @@ data class ExampleDataClass(val int: Int, val location: Location) {
      * コンバータ
      */
     class Converter(private val formatter: KtConfigFormatter<Location>) : KtConfigDataClassConverter.Listable<ExampleDataClass> {
-        override fun get(config: KtConfig, path: String): KtConfigResult<ExampleDataClass> {
+        override fun get(config: KtConfigBase, path: String): KtConfigResult<ExampleDataClass> {
             return config.intValue("$path.int").get().map { int ->
                 config.locationValue("$path.location", formatter).get().map { location ->
                     KtConfigResult.Success(ExampleDataClass(int, location))
@@ -301,7 +301,7 @@ data class ExampleDataClass(val int: Int, val location: Location) {
             }
         }
 
-        override fun set(config: KtConfig, path: String, value: ExampleDataClass?) {
+        override fun set(config: KtConfigBase, path: String, value: ExampleDataClass?) {
             if (value != null) {
                 config.intValue("$path.int").set(value.int)
                 config.locationValue("$path.location", formatter).set(value.location)
@@ -310,7 +310,7 @@ data class ExampleDataClass(val int: Int, val location: Location) {
             }
         }
 
-        override fun toValue(config: KtConfig, path: String, index: Int, map: Map<String, Any>): KtConfigResult<ExampleDataClass> {
+        override fun toValue(config: KtConfigBase, path: String, index: Int, map: Map<String, Any>): KtConfigResult<ExampleDataClass> {
             return try {
                 val int = map["int"] as Int
                 val locationString = map["location"] as String
