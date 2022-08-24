@@ -135,27 +135,20 @@ int.setAndSave(1) // 変更して保存する
 
 ## 自力で実装する
 
-1. [KtConfigValueType](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigValueType.kt) を継承したクラスを作成する。
-2. [KtConfigSection#value](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt#L23-L60) で独自のコンフィグデータ型で値を定義する。
-
-```kotlin
-fun <T> KtConfigSection.value(path: String, type: KtConfigValueType<T>): KtConfigValue.Base
-
-fun <T> KtConfigSection.value(path: String, type: KtConfigValueType.Listable<T>): KtConfigValue.Base.Listable
-```
+- [KtConfigValueType](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/KtConfigValueType.kt) を継承したクラスを作成する。
 
 ## ベースクラスを使う
 
-- [IntType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/type/IntType.kt#L18-L23)
-- [NumberType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/type/NumberType.kt#L36-L41)
-- [StringType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/type/StringType.kt#L37-L42)
+- [IntType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/type/IntType.kt#L18-L23)
+- [NumberType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/type/NumberType.kt#L36-L41)
+- [StringType.Base](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/type/StringType.kt#L37-L42)
 
-[KtConfigValueType](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigValueType.kt) の代わりにこれらを継承することで、短いコードで実装することができます。
+[KtConfigValueType](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/KtConfigValueType.kt) の代わりにこれらを継承することで、短いコードで実装することができます。
 
 ## データクラスコンバータを使う
 
-1. [KtConfigDataClassConverter.kt](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigDataClassConverter.kt) を継承したクラスを作成する。
-2. [KtConfigSection#dataClassValue](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt#L70-L88) でデータクラスコンバータを指定して値を定義する。
+1. [KtConfigDataClassConverter.kt](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/KtConfigDataClassConverter.kt) を継承したクラスを作成する。
+2. [KtConfigSection#dataClassValue](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/types.kt#L70-L88) でデータクラスコンバータを指定して値を定義する。
 
 ```kotlin
 fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClassConverter<T>): KtConfigValue.Base
@@ -165,8 +158,8 @@ fun <T> KtConfigSection.dataClassValue(path: String, converter: KtConfigDataClas
 
 ## フォーマッタを使う
 
-1. [KtConfigFormatter.kt](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/KtConfigFormatter.kt) を継承したクラスを作成する。
-2. [KtConfigSection#formatterValue](https://github.com/sya-ri/ktSpigot/blob/master/api/v1_8/src/main/kotlin/dev/s7a/spigot/config/types.kt#L148-L155) でフォーマッタを指定して値を定義する。
+1. [KtConfigFormatter.kt](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/KtConfigFormatter.kt) を継承したクラスを作成する。
+2. [KtConfigSection#formatterValue](https://github.com/sya-ri/ktSpigot/blob/master/api/common/src/main/kotlin/dev/s7a/ktspigot/config/types.kt#L148-L155) でフォーマッタを指定して値を定義する。
 
 # コード例
 
@@ -197,37 +190,37 @@ class ItemConfig(private val plugin: JavaPlugin) : KtConfig(plugin, "item.yml") 
      * 設定されていなければランダムなマテリアルを使う。
      * デフォルト値は初回読み込み時にファイルへ書き込まれる。
      */
-    private val type = materialValue("material").default { Material.values().random() }
+    private val type by materialValue("material").default { Material.values().random() }
 
     /**
      * コンフィグから整数値を取得する。
      * 設定されていなければ 1 を使う。
      * 数字以外が設定されていてもデフォルト値を使う。
      */
-    private val amount = intValue("amount").default(1).force()
+    private val amount by intValue("amount").default(1).force()
 
     /**
      * コンフィグから文字列を取得する。
      * 設定されていなければ null を使う。
      */
-    private val displayName = stringValue("display").nullable()
+    private val displayName by stringValue("display").nullable()
 
     /**
      * コンフィグから文字列リストを取得する。
      * 設定されていなければ空になる。
      */
-    private val lore = stringValue("lore").list().orEmpty().force()
+    private val lore by stringValue("lore").list().orEmpty().force()
 
     /**
      * アイテムとして取得する。
      * [type] にマテリアル以外の値が設定されていると null になる。
      */
     val itemStack: ItemStack?
-        get() = type.getValue()?.let { material ->
-            ItemStack(material, amount.getValue()).apply {
+        get() = type?.let { type ->
+            ItemStack(type, amount).apply {
                 itemMeta = itemMeta?.also { meta ->
-                    meta.setDisplayName(displayName.getValue())
-                    meta.lore = lore.getValue()
+                    meta.setDisplayName(displayName)
+                    meta.lore = lore
                 }
             }
         }
@@ -248,7 +241,7 @@ class ItemConfig(private val plugin: JavaPlugin) : KtConfig(plugin, "item.yml") 
 /**
  * シリアライザーを利用して [ItemStack] をコンフィグに格納する
  */
-fun KtConfigSection.itemStackValue(path: String) = value(path, ItemStackType)
+fun KtConfigBase.itemStackValue(path: String) = value(path, ItemStackType)
 
 /**
  * シリアライザーを利用して [ItemStack] をコンフィグに格納する
@@ -327,7 +320,7 @@ data class ExampleDataClass(val int: Int, val location: Location) {
         override fun toMap(value: ExampleDataClass): Map<String, Any> {
             return mapOf(
                 "int" to value.int,
-                "location" to formatter.string(value.location),
+                "location" to formatter.string(value.location)
             )
         }
     }
